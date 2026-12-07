@@ -500,6 +500,84 @@ background:#FF5722;
   color: #64748b;
   font-size: 8px;
 }
+/* दोनों बटनों को एक ही लाइन में बराबर रखने के लिए */
+.extra-games-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 15px 16px 15px;
+}
+
+.extra-game-btn {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.extra-game-btn:active {
+  transform: scale(0.97);
+}
+
+/* बायां बटन: ALL OCEAN GAME (नीला 3D लुक) */
+.ocean-btn {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 55%, #0369a1 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+}
+
+/* दायां बटन: ALL KBC GAME (गहरा बैंगनी 3D लुक) */
+.kbc-btn {
+  background: linear-gradient(180deg, #6b21a8 0%, #4c1d95 55%, #2e1065 100%);
+  border: 1px solid rgba(216, 180, 254, 0.4);
+  box-shadow: 0 4px 15px rgba(88, 28, 135, 0.6), inset 0 2px 3px rgba(255, 255, 255, 0.3);
+  padding: 0 24px; /* ताकि दोनों कोनों के लोगो टेक्स्ट से न टकराएं */
+}
+
+/* दोनों कोनों पर घूमने वाला छोटा लोगो (बटन के ऊपर) */
+.kbc-corner-logo {
+  position: absolute;
+  top: -8px; /* बटन के ऊपरी कोने पर दिखाने के लिए */
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #facc15;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  z-index: 5;
+  animation: spinKbcLogo 3s linear infinite;
+}
+
+.kbc-corner-logo.left-logo {
+  left: -5px;
+}
+
+.kbc-corner-logo.right-logo {
+  right: -5px;
+}
+
+/* लगातार गोल-गोल घूमने का एनीमेशन */
+@keyframes spinKbcLogo {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
   
 </style>
 </head>
@@ -535,9 +613,18 @@ AllYonoGamesStore पर मौजूद Apps हमारे द्वारा
 <a href="top-bonus.html" class="top-bonus-btn">🔥 TOP BONUS</a>
 
 </div>
-  <div class="ocean-btn-wrapper">
-  <a href="all-ocean.html" class="all-ocean-btn">🌊 ALL OCEAN GAME</a>
+  <div class="extra-games-row">
+  <a href="all-ocean.html" class="extra-game-btn ocean-btn">
+    🌊 ALL OCEAN GAME
+  </a>
+
+  <a href="all-kbc.html" class="extra-game-btn kbc-btn">
+    <img src="https://i.ibb.co/BHBxcrD8/IMG-20261207-121837-963.jpg" alt="KBC Logo" class="kbc-corner-logo left-logo">
+    <span>ALL KBC GAME</span>
+    <img src="https://i.ibb.co/BHBxcrD8/IMG-20261207-121837-963.jpg" alt="KBC Logo" class="kbc-corner-logo right-logo">
+  </a>
   </div>
+  
   
 <div class="apps" id="appList">
   <div id="newGames">
