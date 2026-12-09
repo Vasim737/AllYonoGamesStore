@@ -577,13 +577,49 @@ background:#FF5722;
     transform: rotate(360deg);
   }
 }
+/* टॉप बैकग्राउंड रैपर (Fortune Garuda के लिए) */
+.top-hero-bg {
+  position: relative;
+  background-image: linear-gradient(
+      to bottom,
+      rgba(15, 17, 23, 0.35) 0%,
+      rgba(15, 17, 23, 0.65) 65%,
+      #0f1117 100%
+    ),
+    url('https://i.ibb.co/XZY7CsBd/IMG-20261209-083725.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  padding-bottom: 12px;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+}
 
+/* हेडर का पुराना काला बैकग्राउंड पारदर्शी (Transparent) करने के लिए */
+.top-hero-bg header {
+  background: transparent !important;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* सर्च बॉक्स और टेक्स्ट को बैकग्राउंड पर साफ दिखाने के लिए */
+.top-hero-bg .offer-text {
+  text-align: center;
+  font-weight: bold;
+  font-size: 15px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+  margin-top: 8px;
+}
+
+.top-hero-bg .search-box input {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
   
 </style>
 </head>
 
 <body>
-
+<div class="top-hero-bg">
 <header>
     <h1>AllYonoGamesStore</h1>
 </header>
@@ -624,7 +660,7 @@ AllYonoGamesStore पर मौजूद Apps हमारे द्वारा
     <img src="https://i.ibb.co/BHBxcrD8/IMG-20261207-121837-963.jpg" alt="KBC Logo" class="kbc-corner-logo right-logo">
   </a>
   </div>
-  
+</div>
   
 <div class="apps" id="appList">
   <div id="newGames">
